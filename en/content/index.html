@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juan José Acuña | Web content</title>
+  <meta name="description" content="Portfolio of Juan José Acuña: web page editing, quality checks and team support. Asunción, Paraguay.">
+  <meta property="og:title" content="Juan José Acuña | Web content">
+  <meta property="og:description" content="I create, edit and check web pages before they go live.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://juanjo2721.github.io/en/content/">
+  <link rel="canonical" href="https://juanjo2721.github.io/en/content/">
+  <link rel="alternate" hreflang="es" href="https://juanjo2721.github.io/contenido/">
+  <link rel="alternate" hreflang="en" href="https://juanjo2721.github.io/en/content/">
+  <meta name="theme-color" content="#001524">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../contenido.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+
+  <div class="barra-nav">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="marca" href="#inicio">Juan José Acuña</a>
+      <a href="#proyectos">Projects</a>
+      <a href="#perfil">Profile</a>
+      <a href="#experiencia">Experience</a>
+      <a href="#contacto">Contact</a>
+      <span class="idiomas" role="group" aria-label="Language"><a href="../../contenido/" hreflang="es" lang="es" aria-label="Español">ES</a><a href="./" aria-current="true" lang="en" aria-label="English">EN</a></span>
+    </nav>
+  </div>
+
+  <header class="hero" id="inicio">
+    <svg class="lanes" viewBox="0 0 600 600" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+      <g fill="none" stroke="currentColor" stroke-width="3">
+        <path pathLength="1" d="M600 60H330a240 240 0 0 0 0 480h270"/>
+        <path pathLength="1" d="M600 100H330a200 200 0 0 0 0 400h270"/>
+        <path class="activa" pathLength="1" d="M600 140H330a160 160 0 0 0 0 320h270"/>
+        <path pathLength="1" d="M600 180H330a120 120 0 0 0 0 240h270"/>
+        <path pathLength="1" d="M600 220H330a80 80 0 0 0 0 160h270"/>
+      </g>
+    </svg>
+    <div class="wrap hero-body">
+      <h1>Juan José Acuña</h1>
+      <p class="lead">Junior website content editor. I create, edit and check pages before they go live.</p>
+      <p>I publish the race pages for Paraguay Marathon Club and study Computer Engineering in Asunción, Paraguay.</p>
+      <p class="actions">
+        <a class="btn btn-acento" href="#proyectos">See projects</a>
+        <a class="link" href="https://github.com/juanjo2721">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/in/juan-jos%C3%A9-acu%C3%B1a/">LinkedIn</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="proyectos" class="wrap">
+      <h2>From request to published page</h2>
+      <p class="intro">This is how I check a page: I compare every detail with the request, fix the HTML and publish when nothing is left to correct.</p>
+
+      <article class="panel p-hades">
+        <h3>Try it with a request</h3>
+        <p>The race and the request are fictional. Select each fix and see how the page changes.</p>
+        <div class="demo pedido">
+          <div>
+            <h4>Request from Marketing</h4>
+            <p>“We need the race page live today. The 10 km starts at 07:15 and costs Gs. 150,000. Kits can be collected on Friday 11 or Saturday 12 June. The awards are at 09:30.”</p>
+            <div id="correcciones" class="correcciones"></div>
+            <p id="estado" class="resumen" role="status"></p>
+            <button type="button" id="reiniciar" class="btn btn-dark">Start again</button>
+          </div>
+          <div>
+            <div id="vista" class="vista" role="region" aria-label="Page preview"></div>
+            <div id="codigo" class="codigo"></div>
+          </div>
+        </div>
+        <noscript><p>The demo needs JavaScript.</p></noscript>
+      </article>
+
+      <article class="panel p-poseidon">
+        <div class="tool">
+          <div>
+            <h3>Poseidon, web quality checks</h3>
+            <p class="status">Public demo</p>
+            <p>I turned that review into a tool. It compares a race page with the correct details and runs 24 checks on dates, prices, images, alt text, links and placeholder text.</p>
+            <p>On its sample page it finds 6 errors and 9 warnings, and explains how to fix them.</p>
+            <p class="stack">HTML, CSS, JavaScript</p>
+            <p class="actions">
+              <a class="btn btn-dark" href="https://juanjo2721.github.io/poseidon/">Try Poseidon</a>
+              <a class="link" href="https://github.com/juanjo2721/poseidon">View code</a>
+            </p>
+          </div>
+          <img src="../../img/poseidon-en.png" width="1520" height="1130" alt="Poseidon report: the page is not ready, with 6 errors, 9 warnings and the first date to correct">
+        </div>
+      </article>
+
+      <article class="panel p-zeus">
+        <div class="tool tool-flip">
+          <div>
+            <h3>Hades, kit delivery</h3>
+            <p class="status">One year in use, around 18 events</p>
+            <p>Web app for handing out race clothing. It blocks repeated bibs, tracks stock and keeps a history of every correction.</p>
+            <p>I also built Zeus, the bib and timing-chip inventory the club uses.</p>
+            <p class="stack">Google Apps Script, JavaScript, Google Sheets</p>
+            <p><a class="link" href="https://github.com/juanjo2721/zeus">View Zeus code</a></p>
+          </div>
+          <img src="../../img/hades-admin.png" width="1350" height="464" alt="Hades admin panel, in Spanish, showing planned, received, delivered and available stock for an event">
+        </div>
+      </article>
+    </section>
+
+    <section id="perfil" class="wrap perfil">
+      <h2>What I bring to the role</h2>
+      <dl>
+        <div><dt>Web content management</dt><dd>I create and edit event pages on Eventrid: descriptions, distances, prices and images.</dd></div>
+        <div><dt>HTML and CSS</dt><dd>This site and Poseidon are HTML, CSS and JavaScript with no templates, in Spanish and English. The code is public.</dd></div>
+        <div><dt>CMS</dt><dd>My experience is with Eventrid. WordPress and Drupal are next on my learning list.</dd></div>
+        <div><dt>Requests and deadlines</dt><dd>I work to race dates that don't move, with suppliers, organisers and internal teams at the same time.</dd></div>
+        <div><dt>Service and communication</dt><dd>I help participants by phone, WhatsApp, email and in person.</dd></div>
+        <div><dt>Languages</dt><dd>C1 English (EF SET) and native Spanish.</dd></div>
+        <div><dt>I also use</dt><dd>Git and GitHub, SQL, advanced Excel, Power BI and Python.</dd></div>
+      </dl>
+    </section>
+
+    <section id="experiencia" class="band">
+      <div class="wrap">
+        <h2>Experience and education</h2>
+        <dl>
+          <div>
+            <dt>Paraguay Marathon Club<span>March 2019 to present</span></dt>
+            <dd><strong>Content, operations and data.</strong> I publish the event pages, validate and publish official results, and build the internal tools.</dd>
+          </div>
+          <div>
+            <dt>Aguara<span>July 2024 to present</span></dt>
+            <dd><strong>Software Operator and Data Support.</strong> I test software quality, document errors and incidents, and follow them up with the technical team.</dd>
+          </div>
+          <div>
+            <dt>Universidad Americana<span>2023 to present</span></dt>
+            <dd><strong>Computer Engineering, 4th year.</strong></dd>
+          </div>
+          <div>
+            <dt>Other training</dt>
+            <dd>Diploma in Business Intelligence. Courses in Power BI, Python, SQL and Excel.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p>I'm looking for a junior role in web content. Write to me.</p>
+      <p><a class="mail" href="mailto:jjacunariveros@gmail.com">jjacunariveros@gmail.com</a></p>
+      <p class="actions">
+        <a class="link" href="https://github.com/juanjo2721">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/in/juan-jos%C3%A9-acu%C3%B1a/">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../../contenido.js"></script>
+</body>
+</html>
