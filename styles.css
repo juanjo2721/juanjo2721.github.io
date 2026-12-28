@@ -152,6 +152,13 @@ input::placeholder { font-weight: 400; color: #55676f; }
 /* Dashboard, experiencia y habilidades */
 .bi { padding-block: var(--aire); }
 .bi h3 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.paginas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 850px); gap: 1.5rem 2rem; align-items: start; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.paginas ul { list-style: none; padding: 0; }
+.paginas li a { display: grid; gap: .2rem; padding: .7rem 1rem; border-top: 1px solid #b9c7cd; text-decoration: none; font-size: 1rem; line-height: 1.35; }
+.paginas b { font: 750 1.5rem/1 var(--titulo); }
+.paginas a:hover b { text-decoration: underline; text-underline-offset: .15em; }
+.paginas a[aria-current] { background: var(--naranja); border-color: var(--naranja); }
+.paginas img { outline: 1px solid #b9c7cd; }
 .registro { padding-block: var(--aire); border-top: 2px solid var(--noche); }
 .registro dl { margin-top: clamp(2rem, 4vw, 3rem); }
 .registro dl > div { display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem clamp(2rem, 6vw, 6rem); padding: 1.5rem 0; border-top: 1px solid #b9c7cd; scroll-margin-top: 5rem; }
@@ -171,6 +178,12 @@ footer p { max-width: none; }
 .mail { display: inline-block; font: 800 clamp(2.25rem, 9vw, 7rem)/1 var(--titulo); color: var(--naranja); text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .mail:hover { color: var(--blanco); }
 
+@media (max-width: 72rem) {
+  .paginas { grid-template-columns: minmax(0, 1fr); }
+  #bi-grande { order: -1; }
+  .paginas ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .paginas li a { height: 100%; align-content: start; }
+}
 @media (max-width: 52rem) {
   .presentacion, .cabeza, .etapas, .ficha, .entrega, .poseidon .wrap, .registro dl > div { grid-template-columns: 1fr; }
   .hero { padding-bottom: 4rem; }
@@ -183,6 +196,7 @@ footer p { max-width: none; }
   .lote { grid-template-columns: 1fr; gap: .3rem; }
   .barra { height: 2.5rem; }
   .dorsal { min-height: 17rem; }
+  .paginas ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 40rem) {
   h1 { font-size: calc((100vw - 2.5rem) / 2.72); line-height: .86; }

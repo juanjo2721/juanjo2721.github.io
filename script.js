@@ -147,3 +147,15 @@ $('hades-form').addEventListener('submit', e => {
   $('dorsal').value = '';
   $('dorsal').focus({ preventScroll: true });
 });
+
+/* Dashboard: la lista cambia la captura. Sin JavaScript, cada enlace abre la imagen. */
+$('bi-paginas').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  for (const x of document.querySelectorAll('#bi-paginas a')) x.removeAttribute('aria-current');
+  a.setAttribute('aria-current', 'true');
+  $('bi-grande').href = a.href;
+  $('bi-imagen').src = a.href;
+  $('bi-imagen').alt = a.dataset.alt;
+});
