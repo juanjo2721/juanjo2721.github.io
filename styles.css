@@ -197,6 +197,10 @@ footer p { max-width: none; }
 @media (max-width: 24rem) {
   .nav { gap: .55rem; font-size: 1.0625rem; }
 }
+@media (max-width: 21.5rem) {
+  .nav { flex-wrap: wrap; }
+  html { scroll-padding-top: 7rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
