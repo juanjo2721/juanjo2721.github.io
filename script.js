@@ -10,6 +10,19 @@ const EN = document.documentElement.lang === 'en';
 const t = (es, en) => EN ? en : es;
 const miles = n => String(n).replace(/\B(?=(\d{3})+$)/g, EN ? ',' : '.');
 
+/* Trayectoria: el final de las barras es siempre la fecha de hoy. */
+{
+  const hoy = new Date();
+  const fin = hoy.getFullYear() + (hoy.getMonth() + hoy.getDate() / 31) / 12;
+  document.documentElement.style.setProperty('--fin', fin.toFixed(2));
+  const anios = document.querySelector('.anios');
+  for (let a = 2027; a + .5 < fin; a++) {
+    const li = nodo('li', String(a));
+    li.style.setProperty('--d', a);
+    anios.append(li);
+  }
+}
+
 /* Demo de Zeus: misma regla que planificar_stock() en app_pmc_v2.py, con lotes ficticios.
    Cada número se usa una sola vez; si está en varios lotes, gana el sobrante. */
 const LOTES = {
@@ -77,8 +90,16 @@ function mostrarPlan() {
     return tr;
   }));
 }
-$('zeus-form').addEventListener('submit', e => { e.preventDefault(); mostrarPlan(); });
-$('color').addEventListener('change', () => { if ($('zeus-form').reportValidity()) mostrarPlan(); });
+function ajustarDeslizador() {
+  $('deslizar').max = planificar(LOTES[$('color').value], 1).total;
+  $('deslizar').value = $('cantidad').value;
+}
+$('zeus-form').addEventListener('submit', e => e.preventDefault());
+$('color').addEventListener('change', () => { ajustarDeslizador(); if ($('cantidad').checkValidity()) mostrarPlan(); });
+$('cantidad').addEventListener('input', () => { $('deslizar').value = $('cantidad').value; if ($('cantidad').checkValidity()) mostrarPlan(); });
+$('cantidad').addEventListener('change', () => $('zeus-form').reportValidity());
+$('deslizar').addEventListener('input', () => { $('cantidad').value = $('deslizar').value; mostrarPlan(); });
+ajustarDeslizador();
 mostrarPlan();
 
 /* Demo de Hades: simula las reglas de guardarEntrega() sin conectarse a ningún servidor. */
@@ -101,9 +122,11 @@ const botones = Object.keys(stock).map(nombre => {
 });
 $('hades-talles').append(...botones);
 
-function resultado(tipo, titulo, detalle) {
-  $('hades-resultado').className = `resultado ${tipo}`;
-  $('hades-resultado').replaceChildren(nodo('strong', titulo), nodo('span', detalle));
+function resultado(tipo, titulo, detalle, numero = '') {
+  $('hades-resultado').className = `dorsal ${tipo}`;
+  const n = nodo('span', numero || '0000', numero.length > 4 ? 'numero largo' : 'numero');
+  n.setAttribute('aria-hidden', 'true');
+  $('hades-resultado').replaceChildren(nodo('strong', titulo), n, nodo('span', detalle));
 }
 $('hades-form').addEventListener('submit', e => {
   e.preventDefault();
@@ -113,13 +136,13 @@ $('hades-form').addEventListener('submit', e => {
   if (!/^\d{1,7}$/.test(texto) || Number(texto) === 0) {
     resultado('error', t('Dorsal inválido', 'Invalid bib'), t('Tiene que ser un número de 1 a 7 dígitos.', 'It must be a number with 1 to 7 digits.'));
   } else if (entregados.has(dorsal)) {
-    resultado('error', t('Dorsal duplicado', 'Duplicate bib'), t(`El ${dorsal} ya tiene una entrega activa en este evento.`, `Bib ${dorsal} already has an active delivery for this event.`));
+    resultado('error', t('Dorsal duplicado', 'Duplicate bib'), t(`El ${dorsal} ya tiene una entrega activa en este evento.`, `Bib ${dorsal} already has an active delivery for this event.`), dorsal);
   } else if (stock[talle] < 1) {
-    resultado('error', t('Sin stock recibido', 'No stock received'), t(`Las remeras ${talle} están previstas, pero todavía no llegaron.`, `Size ${talle} T-shirts are planned but have not arrived yet.`));
+    resultado('error', t('Sin stock recibido', 'No stock received'), t(`Las remeras ${talle} están previstas, pero todavía no llegaron.`, `Size ${talle} T-shirts are planned but have not arrived yet.`), dorsal);
   } else {
     stock[talle]--;
     entregados.add(dorsal);
-    resultado('ok', t('Entrega registrada', 'Delivery saved'), t(`Dorsal ${dorsal}, remera ${talle}. Quedan ${stock[talle]}.`, `Bib ${dorsal}, size ${talle}. ${stock[talle]} left.`));
+    resultado('ok', t('Entrega registrada', 'Delivery saved'), t(`Dorsal ${dorsal}, remera ${talle}. Quedan ${stock[talle]}.`, `Bib ${dorsal}, size ${talle}. ${stock[talle]} left.`), dorsal);
   }
   $('dorsal').value = '';
   $('dorsal').focus({ preventScroll: true });

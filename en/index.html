@@ -6,17 +6,18 @@
   <title>Juan José Acuña | Portfolio</title>
   <meta name="description" content="Portfolio of Juan José Acuña: data analysis, software development and QA. Asunción, Paraguay.">
   <meta property="og:title" content="Juan José Acuña | Portfolio">
-  <meta property="og:description" content="Projects, experience and contact.">
+  <meta property="og:description" content="Data analysis, software development and QA.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://juanjo2721.github.io/en/">
+  <meta property="og:image" content="https://juanjo2721.github.io/img/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://juanjo2721.github.io/en/">
   <link rel="alternate" hreflang="es" href="https://juanjo2721.github.io/">
   <link rel="alternate" hreflang="en" href="https://juanjo2721.github.io/en/">
-  <meta name="theme-color" content="#001524">
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -24,7 +25,6 @@
 
   <div class="barra-nav">
     <nav class="wrap nav" aria-label="Main">
-      <a class="marca" href="#inicio">Portfolio</a>
       <a href="#proyectos">Projects</a>
       <a href="#experiencia">Experience</a>
       <a href="#habilidades">Skills</a>
@@ -33,166 +33,202 @@
     </nav>
   </div>
 
-  <header class="hero" id="inicio">
-    <svg class="lanes" viewBox="0 0 600 600" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
-      <g fill="none" stroke="currentColor" stroke-width="3">
-        <path pathLength="1" d="M600 60H330a240 240 0 0 0 0 480h270"/>
-        <path pathLength="1" d="M600 100H330a200 200 0 0 0 0 400h270"/>
-        <path class="activa" pathLength="1" d="M600 140H330a160 160 0 0 0 0 320h270"/>
-        <path pathLength="1" d="M600 180H330a120 120 0 0 0 0 240h270"/>
-        <path pathLength="1" d="M600 220H330a80 80 0 0 0 0 160h270"/>
-      </g>
-    </svg>
-    <div class="wrap hero-body">
-      <h1>Juan José Acuña</h1>
+  <header class="wrap hero" id="inicio">
+    <h1>Juan José Acuña</h1>
+    <div class="presentacion">
       <p class="lead">I analyse data and build software to optimise and automate processes.</p>
-      <p>I also operate software, carry out quality assurance (QA) and report on how it performs. I study Computer Engineering in Asunción, Paraguay.</p>
-      <p class="actions">
-        <a class="btn btn-acento" href="#proyectos">See projects</a>
-        <a class="link" href="https://github.com/juanjo2721">GitHub</a>
-        <a class="link" href="https://linkedin.com/in/juan-josé-acuña">LinkedIn</a>
-      </p>
+      <div>
+        <p>I also operate software, carry out quality assurance (QA) and report on how it performs. I study Computer Engineering in Asunción, Paraguay.</p>
+        <p class="acciones">
+          <a class="btn" href="#proyectos">See projects</a>
+          <a class="link" href="https://github.com/juanjo2721">GitHub</a>
+          <a class="link" href="https://www.linkedin.com/in/juan-jos%C3%A9-acu%C3%B1a/">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="trayectoria" id="trayectoria">
+      <ol class="anios" aria-hidden="true">
+        <li style="--d:2019">2019</li><li style="--d:2020">2020</li><li style="--d:2021">2021</li><li style="--d:2022">2022</li><li style="--d:2023">2023</li><li style="--d:2024">2024</li><li style="--d:2025">2025</li><li style="--d:2026">2026</li>
+      </ol>
+      <ul class="rangos" aria-label="Work and studies since 2019">
+        <li><a class="r-pmc" href="#pmc" style="--d:2019.17"><b>Paraguay Marathon Club</b><span>since March 2019</span></a></li>
+        <li><a class="r-uni" href="#universidad" style="--d:2023"><b>Computer Engineering</b><span>since 2023</span></a></li>
+        <li><a class="r-agu" href="#aguara" style="--d:2024.5"><b>Aguara</b><span>since July 2024</span></a></li>
+      </ul>
     </div>
   </header>
 
   <main id="contenido">
-    <section id="proyectos" class="wrap">
-      <h2>CRONOS: from paper to software</h2>
-      <p class="intro">A set of tools for running Paraguay Marathon Club races. I was in charge of the analysis, design and development.</p>
+    <section id="proyectos" class="wrap cronos">
+      <div class="cabeza">
+        <h2>CRONOS: from paper to software</h2>
+        <p>A set of tools for running Paraguay Marathon Club races. I was in charge of the analysis, design and development.</p>
+      </div>
 
-      <ol class="steps">
+      <ol class="etapas">
         <li>
+          <div class="muestra papel" aria-hidden="true"><p>green 8500 – 9000</p><p>green 9300 – <s>9990</s> 9999</p><p>left over 8900 – 9100 ?</p></div>
           <h3>Paper</h3>
           <p>The bib and timing-chip inventory was redone by hand for every event. T-shirt handouts were written down in pen.</p>
         </li>
         <li>
+          <div class="muestra planilla" aria-hidden="true"><span>Batch</span><span>From</span><span>To</span><span>V1</span><span>8500</span><span>9000</span><span>V2</span><span>9300</span><span>9999</span><span>V3</span><span>8900</span><span>9100</span></div>
           <h3>Shared spreadsheet</h3>
           <p>I organised the inventory and moved it to a Google Sheet the whole company could check.</p>
         </li>
         <li>
+          <div class="muestra software" aria-hidden="true"><i style="left:0;width:33.4%">V1</i><i style="left:53.3%;width:46.7%">V2</i><i class="cruce" style="left:26.7%;width:13.4%">V3</i><em style="left:26.7%;width:6.7%"></em></div>
           <h3>Custom software</h3>
           <p>Once the rules were clear, I turned them into systems with validation and a change history.</p>
         </li>
       </ol>
+      <p class="nota">The same three batches at each stage. The numbers are examples.</p>
+    </section>
 
-      <article class="panel p-zeus">
-      <div class="tool">
-        <div>
-          <h3>Zeus, inventory</h3>
-          <p class="status">In constant use</p>
-          <p>Desktop app that tracks thousands of bibs, chips and race numbers by range. It detects overlaps, suggests what to assign to each race and records the reason for every correction.</p>
-          <p>In December 2026 it held 10,433 numbers ready to assign.</p>
-          <p class="stack">Python, CustomTkinter, SQLite</p>
-          <p><a class="link" href="https://github.com/juanjo2721/zeus">View Zeus code</a></p>
+    <article class="campo zeus" id="zeus">
+      <div class="wrap">
+        <div class="ficha">
+          <div>
+            <h3>Zeus, inventory</h3>
+            <p class="estado">In constant use</p>
+          </div>
+          <div>
+            <p>Desktop app that tracks thousands of bibs, chips and race numbers by range. It detects overlaps, suggests what to assign to each race and records the reason for every correction.</p>
+            <p>In December 2026 it held 10,433 numbers ready to assign.</p>
+            <p class="hecho">Python, CustomTkinter, SQLite</p>
+            <p><a class="link" href="https://github.com/juanjo2721/zeus">View Zeus code</a></p>
+          </div>
         </div>
-        <img src="https://raw.githubusercontent.com/juanjo2721/zeus/main/docs/home.png" alt="Zeus home screen, in Spanish, showing the inventory summary">
-      </div>
 
-      <div class="demo">
-        <h4>Try how Zeus assigns stock</h4>
-        <p>Ask for a quantity and see which batches it comes from. No number is repeated and, if one is in two batches, the leftover is used first. The data is fictional.</p>
-        <form id="zeus-form">
-          <label>Colour
-            <select id="color"><option value="verde">Green</option><option value="naranja">Orange</option></select>
-          </label>
-          <label>Quantity
-            <input id="cantidad" type="number" min="1" max="5000" step="1" value="1000" required>
-          </label>
-          <button class="btn btn-dark" type="submit">Assign</button>
-        </form>
-        <p id="zeus-resumen" class="resumen" role="status"></p>
-        <div id="zeus-lotes" aria-hidden="true"></div>
-        <div class="scroll" tabindex="0" role="region" aria-label="Assigned blocks">
-          <table>
-            <thead><tr><th scope="col">Batch</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Quantity</th><th scope="col">Source</th></tr></thead>
-            <tbody id="zeus-tabla"></tbody>
-          </table>
-        </div>
-      </div>
-      </article>
-
-      <article class="panel p-hades">
-      <div class="tool tool-flip">
-        <div>
-          <h3>Hades, kit delivery</h3>
-          <p class="status">One year in use, around 18 events</p>
-          <p>Web app for handing out race clothing with a barcode scanner. It blocks repeated bibs, only hands out items that have already been received and keeps a history of corrections and cancellations.</p>
-          <p>If the connection drops, the same delivery can be retried without duplicating it. A separate panel manages events, stock and the audit log.</p>
-          <p class="stack">Google Apps Script, JavaScript, Google Sheets</p>
-        </div>
-        <img src="../img/hades-admin.png" alt="Hades admin panel, in Spanish, showing planned, received, delivered and available stock for an event">
-      </div>
-
-      <div class="demo hades">
-        <h4>Try a delivery in Hades</h4>
-        <p>This is a simulation with fictional data. Try bib 1250, which already collected its T-shirt, or size XXL, which has not arrived yet.</p>
-        <div class="hades-grid">
-          <form id="hades-form" novalidate>
-            <fieldset>
-              <legend>Unisex T-shirt</legend>
-              <div id="hades-talles" class="talles"></div>
-            </fieldset>
-            <label for="dorsal">Bib number</label>
-            <div class="scan">
-              <input id="dorsal" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="E.g. 2048">
-              <button class="btn btn-acento" type="submit">Save delivery</button>
-            </div>
+        <div class="demo">
+          <h4>Try how Zeus assigns stock</h4>
+          <p>Choose a quantity and see which batches it comes from. No number is repeated and, if one is in two batches, the leftover is used first. The data is fictional.</p>
+          <form id="zeus-form">
+            <label for="color">Color
+              <select id="color"><option value="verde">Green</option><option value="naranja">Orange</option></select>
+            </label>
+            <label for="cantidad">Quantity
+              <input id="cantidad" type="number" min="1" max="5000" step="1" value="1000" required>
+            </label>
+            <label for="deslizar" class="ancho">Drag to change it
+              <input id="deslizar" type="range" min="1" max="1400" value="1000">
+            </label>
           </form>
-          <div id="hades-resultado" class="resultado" role="status">
+          <div id="zeus-lotes" aria-hidden="true"></div>
+          <p id="zeus-resumen" class="resumen" role="status"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Assigned blocks">
+            <table>
+              <thead><tr><th scope="col">Batch</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Quantity</th><th scope="col">Source</th></tr></thead>
+              <tbody id="zeus-tabla"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <figure>
+          <img src="../img/zeus.webp" width="1366" height="525" loading="lazy" alt="Zeus home screen, in Spanish, showing the inventory summary">
+          <figcaption>Zeus home screen, in Spanish</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="campo hades" id="hades">
+      <div class="wrap">
+        <div class="ficha">
+          <div>
+            <h3>Hades, kit delivery</h3>
+            <p class="estado">One year in use, around 18 events</p>
+          </div>
+          <div>
+            <p>Web app for handing out race clothing with a barcode scanner. It blocks repeated bibs, only hands out items that have already been received and keeps a history of corrections and cancellations.</p>
+            <p>If the connection drops, the same delivery can be retried without duplicating it. A separate panel manages events, stock and the audit log.</p>
+            <p class="hecho">Google Apps Script, JavaScript, Google Sheets</p>
+          </div>
+        </div>
+
+        <div class="entrega">
+          <div>
+            <h4>Try a delivery in Hades</h4>
+            <p>This is a simulation with fictional data. Try bib 1250, which already collected its T-shirt, or size XXL, which has not arrived yet.</p>
+            <form id="hades-form" novalidate>
+              <fieldset>
+                <legend>Unisex T-shirt</legend>
+                <div id="hades-talles" class="talles"></div>
+              </fieldset>
+              <label for="dorsal">Bib number</label>
+              <div class="scan">
+                <input id="dorsal" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="E.g. 2048">
+                <button class="btn" type="submit">Save delivery</button>
+              </div>
+            </form>
+          </div>
+          <div id="hades-resultado" class="dorsal" role="status">
             <strong>Ready to scan</strong>
+            <span class="numero" aria-hidden="true">0000</span>
             <span>Choose a size and enter a bib number.</span>
           </div>
         </div>
+
+        <figure>
+          <img src="../img/hades.webp" width="1350" height="464" loading="lazy" alt="Hades admin panel, in Spanish, showing planned, received, delivered and available stock for an event">
+          <figcaption>Hades admin panel, in Spanish</figcaption>
+        </figure>
       </div>
-      </article>
-      <noscript><p>The demos need JavaScript.</p></noscript>
+    </article>
+    <noscript><p class="wrap">The demos need JavaScript.</p></noscript>
 
-      <div class="duo">
-      <article class="panel p-poseidon">
-        <h3>Poseidon, web quality checks</h3>
-        <p class="status">Public demo</p>
-        <p>Compares a race page with the correct details before it is published. It runs 24 checks on dates, prices, distances, images and links, and explains how to fix each error.</p>
-        <p class="stack">HTML, CSS, JavaScript</p>
-        <p class="actions">
-          <a class="btn btn-dark" href="https://juanjo2721.github.io/poseidon/">Try Poseidon</a>
-          <a class="link" href="https://github.com/juanjo2721/poseidon">View Poseidon code</a>
-        </p>
-      </article>
-
-      <article class="panel p-bi">
-        <h3>Operations dashboard in Power BI</h3>
-        <p class="status">Finished</p>
-        <p>Shows how many opportunities reach an operations team, how many are lost and why.</p>
-        <p class="stack">Power BI, Power Query, DAX</p>
-      </article>
-      </div>
-    </section>
-
-    <section id="experiencia" class="band">
+    <article class="campo poseidon" id="poseidon">
       <div class="wrap">
-        <h2>Experience and education</h2>
-        <dl>
-          <div>
-            <dt>Aguara<span>July 2024 to present</span></dt>
-            <dd><strong>Software Operator and Data Support.</strong> I test the software, report errors and follow up on incidents with the technical team. I also build reports in Power BI and Excel.</dd>
-          </div>
-          <div>
-            <dt>Paraguay Marathon Club<span>March 2019 to present</span></dt>
-            <dd><strong>Data, operations and administration.</strong> I run race timing, validate and publish official results, create the event pages on Eventrid, help participants and build the internal tools.</dd>
-          </div>
-          <div>
-            <dt>Universidad Americana<span>2023 to present</span></dt>
-            <dd><strong>Computer Engineering, 4th year.</strong></dd>
-          </div>
-          <div>
-            <dt>Diploma and courses</dt>
-            <dd><strong>Diploma in Business Intelligence.</strong> Courses in Power BI and Python for data analysis (LinkedIn Learning), advanced SQL and advanced Excel (Udemy). Professional Web Design (Udemy): HTML, CSS, JavaScript, Bootstrap, WordPress and Git.</dd>
-          </div>
-        </dl>
+        <div>
+          <h3>Poseidon, web quality checks</h3>
+          <p class="estado">Public demo</p>
+          <p>Compares a race page with the correct details before it is published. It runs 24 checks on dates, prices, distances, images and links, and explains how to fix each error.</p>
+          <p class="hecho">HTML, CSS, JavaScript</p>
+          <p class="acciones">
+            <a class="btn" href="https://juanjo2721.github.io/poseidon/">Try Poseidon</a>
+            <a class="link" href="https://github.com/juanjo2721/poseidon">View Poseidon code</a>
+          </p>
+        </div>
+        <img src="../img/poseidon-en.webp" width="1520" height="1130" loading="lazy" alt="Poseidon report for a sample page: not ready, with 6 errors and 9 warnings">
       </div>
+    </article>
+
+    <article class="wrap bi">
+      <div class="ficha">
+        <div>
+          <h3>Operations dashboard in Power BI</h3>
+          <p class="estado">Finished</p>
+        </div>
+        <div>
+          <p>Shows how many opportunities reach an operations team, how many are lost and why.</p>
+          <p class="hecho">Power BI, Power Query, DAX</p>
+        </div>
+      </div>
+    </article>
+
+    <section id="experiencia" class="wrap registro">
+      <h2>Experience and education</h2>
+      <dl>
+        <div id="aguara" class="r-agu">
+          <dt>Aguara<span>July 2024 to present</span></dt>
+          <dd><strong>Software Operator and Data Support.</strong> I test the software, report errors and follow up on incidents with the technical team. I also build reports in Power BI and Excel.</dd>
+        </div>
+        <div id="pmc" class="r-pmc">
+          <dt>Paraguay Marathon Club<span>March 2019 to present</span></dt>
+          <dd><strong>Data, operations and administration.</strong> I run race timing, validate and publish official results, create the event pages on Eventrid, help participants and build the internal tools.</dd>
+        </div>
+        <div id="universidad" class="r-uni">
+          <dt>Universidad Americana<span>2023 to present</span></dt>
+          <dd><strong>Computer Engineering, 4th year.</strong></dd>
+        </div>
+        <div>
+          <dt>Diploma and courses</dt>
+          <dd><strong>Diploma in Business Intelligence.</strong> Courses in Power BI and Python for data analysis (LinkedIn Learning), advanced SQL and advanced Excel (Udemy). Professional Web Design (Udemy): HTML, CSS, JavaScript, Bootstrap, WordPress and Git.</dd>
+        </div>
+      </dl>
     </section>
 
-    <section id="habilidades" class="wrap">
+    <section id="habilidades" class="wrap registro">
       <h2>What I work with</h2>
       <dl>
         <div><dt>Data and BI</dt><dd>Power BI, DAX, Power Query, SQL, advanced Excel, Python, data modelling, basic Tableau</dd></div>
@@ -209,9 +245,9 @@
       <h2>Contact</h2>
       <p>You can reach me by email or on LinkedIn.</p>
       <p><a class="mail" href="mailto:jjacunariveros@gmail.com">jjacunariveros@gmail.com</a></p>
-      <p class="actions">
+      <p class="acciones">
         <a class="link" href="https://github.com/juanjo2721">GitHub</a>
-        <a class="link" href="https://linkedin.com/in/juan-josé-acuña">LinkedIn</a>
+        <a class="link" href="https://www.linkedin.com/in/juan-jos%C3%A9-acu%C3%B1a/">LinkedIn</a>
       </p>
     </div>
   </footer>
